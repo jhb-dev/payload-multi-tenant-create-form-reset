@@ -24,7 +24,8 @@ which ends in a `router.refresh()`. The refresh feeds the document `<Form>` a ne
 reference, and `<Form>` reacts to that by replacing its entire state — wiping the in-progress
 create form.
 
-**Step-by-step chain**
+<details>
+<summary><strong>Step-by-step chain</strong></summary>
 
 1. **`submitted` flips to `true` even on a failed validation.** In `@payloadcms/ui` the submit
    handler sets `submitted = true` on the client-side-validation-failure path (it does not gate it
@@ -108,6 +109,8 @@ create form.
      }
    }, [initialState, dispatchFields]);
    ```
+
+</details>
 
 The normal validation-error path (`ADD_SERVER_ERRORS`) preserves field values; the data loss here
 comes entirely from the out-of-band `router.refresh()`, not from the validation response.
